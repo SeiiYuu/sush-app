@@ -82,3 +82,13 @@
   background: var(--nori); color: var(--cream);
   font-family: 'Nunito', system-ui, sans-serif; font-weight: 800; font-size: 1rem; cursor: pointer;
 }
+
+.based { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
+.mod-tag {
+  background: var(--salmon); border: 2px solid var(--nori); border-radius: 999px;
+  padding: 2px 10px; font-weight: 800; font-size: 0.75rem; text-transform: uppercase;
+}
+.reset {
+  border: 2px solid var(--nori); background: white; border-radius: 999px;
+  padding: 2px 12px; font-family: inherit; font-weight: 700; cursor: pointer;
+}

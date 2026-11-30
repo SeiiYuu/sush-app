@@ -1,0 +1,64 @@
+.home { max-width: 1000px; margin: 0 auto; padding: 16px 16px 48px; }
+
+.home-hero {
+  display: grid; gap: 24px; align-items: center;
+  padding: 24px 0 16px;
+}
+.eyebrow {
+  display: inline-block; padding: 4px 12px; border-radius: 999px;
+  background: var(--wasabi); border: 2px solid var(--nori);
+  font-weight: 800; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase;
+}
+.hero-text h1 { font-size: 2.8rem; line-height: 1.05; margin: 12px 0; }
+.hero-text h1 em { font-style: normal; color: var(--salmon); }
+.hero-text p { font-size: 1.1rem; opacity: 0.8; margin: 0 0 20px; max-width: 460px; }
+.hero-cta { max-width: 300px; }
+
+.hero-art {
+  background: #EAD7B5; border: 2px solid var(--nori);
+  border-radius: 24px; padding: 20px;
+  display: flex; justify-content: center;
+}
+.hero-art svg { width: 100%; max-width: 320px; display: block; }
+
+@media (min-width: 800px) {
+  .home-hero { grid-template-columns: 1.1fr 0.9fr; gap: 40px; }
+  .hero-text h1 { font-size: 3.8rem; }
+}
+
+.home-h2 { margin: 32px 0 12px; font-size: 1.4rem; }
+
+.home-presets {
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+}
+.home-preset {
+  display: flex; flex-direction: column; gap: 6px; text-align: left;
+  padding: 14px; border-radius: 16px;
+  border: 2px solid var(--nori); background: white;
+  font-family: inherit; color: inherit; cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.home-preset:hover { transform: translateY(-3px); box-shadow: 4px 4px 0 var(--nori); }
+.home-preset:active { transform: scale(0.97); }
+.home-preset small { opacity: 0.7; line-height: 1.3; }
+.home-preset .from { font-weight: 800; margin-top: auto; padding-top: 4px; }
+
+.mini-stack { display: flex; flex-direction: column; gap: 3px; margin-bottom: 6px; }
+.mini-stack span {
+  display: block; height: 9px; border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.how { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.how-step {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 16px; border-radius: 16px; background: var(--rice);
+  border: 2px solid var(--nori);
+}
+.how-n {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--nori); color: var(--cream);
+  display: grid; place-items: center; font-weight: 800; margin-bottom: 4px;
+}
+.how-step small { opacity: 0.75; }

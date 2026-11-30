@@ -5,13 +5,26 @@ import RollPreview from '../components/RollPreview'
 import { ingredients, presets, BASE_PRICE } from '../data/ingredients'
 import './Builder.css'
 
+const sameItems = (a = [], b = []) =>
+  a.length === b.length && a.every((x) => b.includes(x))
+
 export default function Builder() {
   const location = useLocation()
   const navigate = useNavigate()
   const { addItem } = useCart()
+
+  const startItems = location.state?.preset
   const [selected, setSelected] = useState(
-    location.state?.preset ?? ['cheese', 'salmon', 'avocado', 'cucumber']
+    startItems ?? ['cheese', 'salmon', 'avocado', 'cucumber']
   )
+  const [base, setBase] = useState(() =>
+    startItems ? presets.find((p) => sameItems(p.items, startItems)) ?? null : null
+  )
+
+  const pickPreset = (p) => {
+    setSelected(p.items)
+    setBase(p)
+  }
 
   const toggle = (id) =>
     setSelected((prev) =>
@@ -21,10 +34,11 @@ export default function Builder() {
   const chosen = ingredients.filter((i) => selected.includes(i.id))
   const total = BASE_PRICE + chosen.reduce((sum, i) => sum + i.price, 0)
   const allergens = [...new Set(chosen.flatMap((i) => i.allergens))]
+  const modified = base && !sameItems(selected, base.items)
 
   const addToCart = () => {
     addItem({
-      name: 'Custom roll',
+      name: base ? (modified ? `${base.name} (modified)` : base.name) : 'Custom roll',
       details: chosen.map((i) => i.name).join(', '),
       price: total,
     })
@@ -36,6 +50,19 @@ export default function Builder() {
       <header className="builder-head">
         <h1>Build your roll.</h1>
         <p>Tap an ingredient to drop it onto the nori.</p>
+        {base && (
+          <div className="based">
+            <span>
+              Based on <strong>{base.emoji} {base.name}</strong>
+            </span>
+            {modified && <span className="mod-tag">Modified</span>}
+            {modified && (
+              <button className="reset" onClick={() => setSelected(base.items)}>
+                Reset
+              </button>
+            )}
+          </div>
+        )}
       </header>
 
       <div className="builder-grid">
@@ -43,7 +70,7 @@ export default function Builder() {
           <p className="label">Start from a favorite</p>
           <div className="presets">
             {presets.map((p) => (
-              <button key={p.id} className="preset" onClick={() => setSelected(p.items)}>
+              <button key={p.id} className="preset" onClick={() => pickPreset(p)}>
                 {p.emoji} {p.name}
               </button>
             ))}

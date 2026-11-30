@@ -1,4 +1,4 @@
-import { Routes, Route, Link } from 'react-router-dom'
+import { Routes, Route, Link, Navigate } from 'react-router-dom'
 import Home from './pages/Home'
 import Builder from './pages/Builder'
 import Cart from './pages/Cart'
@@ -13,7 +13,7 @@ export default function App() {
   return (
     <>
       <nav className="nav">
-        <Link to="/" className="logo">🍣 Sushae Box</Link>
+        <Link to="/" className="logo">🍣 Sushae Box 寿司</Link>
         <div className="nav-links">
           <Link to="/build">Build</Link>
           <Link to="/cart">Cart ({items.length})</Link>
@@ -26,6 +26,7 @@ export default function App() {
         <Route path="/cart" element={<Cart />} />
         <Route path="/confirmation" element={<Confirmation />} />
         <Route path="/pay" element={<Pay />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>
   )

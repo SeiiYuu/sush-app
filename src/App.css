@@ -47,3 +47,12 @@
 .demo-note { opacity: 0.6; font-size: 0.85rem; }
 
 .order-line { background: white; padding: 10px 14px; border-radius: 12px; border: 2px solid var(--nori); }
+
+.check-svg { width: 96px; height: 96px; display: block; margin: 24px auto 8px; }
+
+.methods { display: flex; justify-content: center; gap: 8px; margin: 8px 0 4px; }
+.method {
+  padding: 8px 18px; border-radius: 999px; border: 2px solid var(--nori);
+  background: white; font-family: inherit; font-weight: 800; cursor: pointer;
+}
+.method.on { color: white; }

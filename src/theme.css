@@ -1,0 +1,113 @@
+/* ---------- dark gritty wood background ---------- */
+html { background: #14100c; }
+
+body {
+  min-height: 100vh;
+  color: #F3E9D6;
+  font-family: 'Zen Maru Gothic', 'Nunito', system-ui, sans-serif;
+  background-color: #14100c;
+  background-image:
+    /* grit */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    /* vignette */
+    radial-gradient(ellipse at 50% 30%, transparent 40%, rgba(0, 0, 0, 0.55) 100%),
+    /* plank seams */
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.4) 0 2px, transparent 2px 160px),
+    /* wood grain */
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 7px),
+    /* base */
+    linear-gradient(180deg, #2b1f17, #17110d);
+}
+
+/* ---------- Japanese-style type ---------- */
+h1, h2, h3, .logo, .eyebrow {
+  font-family: 'Shippori Mincho', 'Zen Maru Gothic', serif;
+  font-weight: 800;
+}
+.ticket h3 { font-weight: 700; }
+
+/* ---------- nav ---------- */
+.nav {
+  background: rgba(10, 8, 6, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- text sitting directly on the dark background ---------- */
+.clear, .remove { color: #F3E9D6; }
+.cart-item { border-bottom-color: rgba(255, 255, 255, 0.15); }
+.summary .grand { border-top-color: #F3E9D6; }
+
+/* ---------- light "paper" cards keep dark text ---------- */
+.tile, .preset, .home-preset, .how-step, .ticket,
+.qr-card, .order-line, .tracker li, .method, .reset {
+  color: var(--nori);
+}
+.method.on { color: white; }
+
+/* ---------- buttons pop against the dark ---------- */
+.cta {
+  background: var(--salmon);
+  color: #1a1411;
+  font-family: inherit;
+  border: 2px solid #1a1411;
+}
+.cta:hover:not(:disabled) { filter: brightness(1.08); }
+
+/* ---------- shadows that show up on dark ---------- */
+.ticket { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55); }
+.home-preset:hover { box-shadow: 4px 4px 0 var(--salmon); }
+.stage, .hero-art { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+
+h1, h2, .logo, .eyebrow {
+  font-family: 'Stick', 'Shippori Mincho', serif;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ---------- dark panels instead of white boxes ---------- */
+.tile, .preset, .home-preset, .how-step,
+.order-line, .tracker li, .method, .reset {
+  background: rgba(20, 14, 10, 0.72);
+  border-color: rgba(243, 233, 214, 0.22);
+  color: #F3E9D6;
+  backdrop-filter: blur(4px);
+}
+
+/* hover and tap feedback */
+.tile:hover, .preset:hover, .home-preset:hover, .method:hover {
+  border-color: var(--salmon);
+}
+
+/* selected ingredient tile glows wasabi */
+.tile.on {
+  background: var(--wasabi);
+  border-color: var(--wasabi);
+  color: #1a1411;
+  box-shadow: 0 0 18px rgba(164, 198, 57, 0.35);
+}
+
+/* "how it works" number badges */
+.how-n { background: var(--salmon); color: #1a1411; }
+
+/* order tracker */
+.tracker li { opacity: 0.55; }
+.tracker li.done {
+  background: var(--wasabi);
+  border-color: var(--wasabi);
+  color: #1a1411;
+  opacity: 1;
+}
+
+/* payment method pills */
+.method.on { color: #fff; }
+
+/* the ticket stays paper, but warmer so it sits on the wood */
+.ticket { background: #F6EBD3; border-color: #1a1411; }
+
+/* QR card stays white so it scans, with a dark frame */
+.qr-card { background: #fff; border-color: #1a1411; }
+
+/* nori board slightly warmer and deeper */
+.stage, .hero-art { background: #C9A875; border-color: #1a1411; }
