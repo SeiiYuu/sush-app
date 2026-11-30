@@ -27,6 +27,11 @@ export default function Confirmation() {
     <div className="page">
       <h1>Thanks! 🎉</h1>
       <p>Order #{order.number} · ₱{order.total}</p>
+      {order.items.map((item) => (
+      <p key={item.uid} className="order-line">
+      <strong>{item.name}:</strong> {item.details}
+      </p>
+))}
 
       <ol className="tracker">
         {steps.map((s, i) => (
