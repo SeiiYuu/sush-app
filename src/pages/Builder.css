@@ -1,35 +1,84 @@
-.builder { max-width: 960px; margin: 0 auto; padding: 16px; }
-.builder-body { display: flex; flex-direction: column; gap: 24px; align-items: center; }
-.preview { width: 100%; display: flex; justify-content: center; }
-.controls { width: 100%; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip {
-  display: flex; align-items: center; gap: 6px;
-  padding: 8px 12px; border-radius: 999px;
-  border: 2px solid var(--nori); background: white;
-  font-family: inherit; font-weight: 600; cursor: pointer;
-}
-.chip.on { background: var(--wasabi); }
-.chip small { opacity: 0.7; }
-.dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); }
-.allergens { color: #b3402a; font-weight: 600; }
-.total { display: flex; justify-content: space-between; font-size: 1.4rem; margin: 16px 0 8px; }
-.cta {
-  width: 100%; padding: 14px; border: 0; border-radius: 12px;
-  background: var(--nori); color: var(--cream);
-  font-family: inherit; font-weight: 800; font-size: 1rem; cursor: pointer;
-}
+.builder { max-width: 1180px; margin: 0 auto; padding: 16px; }
+.builder-head h1 { font-size: 2rem; margin: 8px 0 4px; }
+.builder-head p { margin: 0 0 16px; opacity: 0.75; }
 
-@media (min-width: 800px) {
-  .builder-body { flex-direction: row; align-items: flex-start; }
-  .preview, .controls { flex: 1; }
+.builder-grid {
+  display: grid; gap: 20px;
+  grid-template-areas: "preview" "tiles" "ticket";
+}
+.stage {
+  grid-area: preview;
+  display: flex; justify-content: center;
+  background: #EAD7B5;
+  border: 2px solid var(--nori);
+  border-radius: 24px; padding: 20px;
+}
+.roll-svg { width: 100%; max-width: 420px; display: block; }
+.tiles { grid-area: tiles; }
+.ticket { grid-area: ticket; }
+
+@media (min-width: 1000px) {
+  .builder-grid {
+    grid-template-columns: 1fr 1.25fr 0.95fr;
+    grid-template-areas: "tiles preview ticket";
+    align-items: start;
+  }
+  .ticket { position: sticky; top: 16px; }
 }
 
 .label { font-weight: 800; margin: 8px 0; }
-.presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .preset {
-  flex: none; padding: 10px 14px; border-radius: 12px;
+  padding: 10px 14px; border-radius: 12px;
   border: 2px solid var(--nori); background: var(--rice);
   font-family: inherit; font-weight: 700; cursor: pointer;
 }
 .preset:active { transform: scale(0.96); }
+
+.tiles-head { display: flex; justify-content: space-between; align-items: center; }
+.clear {
+  border: 0; background: none; font-family: inherit; font-weight: 700;
+  text-decoration: underline; cursor: pointer; color: var(--nori); opacity: 0.7;
+}
+
+.tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.tile {
+  display: flex; flex-direction: column; gap: 4px; text-align: left;
+  padding: 10px; border-radius: 14px;
+  border: 2px solid var(--nori); background: white;
+  font-family: inherit; cursor: pointer;
+  transition: transform 0.1s, background 0.2s;
+}
+.tile:active { transform: scale(0.96); }
+.tile.on { background: var(--wasabi); }
+.tile .swatch {
+  display: block; height: 14px; border-radius: 7px;
+  border: 1px solid rgba(0, 0, 0, 0.2); margin-bottom: 4px;
+}
+.tile small { opacity: 0.7; }
+
+.ticket {
+  background: #fffdf7; border: 2px solid var(--nori); border-radius: 6px;
+  padding: 18px 16px 16px; box-shadow: 4px 4px 0 var(--nori);
+  font-family: 'Courier New', ui-monospace, monospace;
+}
+.ticket h3 { margin: 0; text-align: center; letter-spacing: 2px; text-transform: uppercase; }
+.ticket-sub { text-align: center; font-size: 0.75rem; opacity: 0.6; margin: 2px 0 12px; }
+.ticket-rows { border-top: 2px dashed var(--nori); border-bottom: 2px dashed var(--nori); padding: 10px 0; }
+.ticket-row {
+  display: flex; justify-content: space-between; gap: 8px;
+  padding: 2px 0; font-size: 0.9rem; animation: slidein 0.25s ease;
+}
+@keyframes slidein { from { opacity: 0; transform: translateX(-8px); } }
+.ticket-total { display: flex; justify-content: space-between; font-size: 1.3rem; margin: 10px 0; }
+.allergens { color: #b3402a; font-weight: 700; font-size: 0.85rem; margin: 0 0 8px; }
+.barcode {
+  height: 34px; margin: 12px 0;
+  background: repeating-linear-gradient(90deg, var(--nori) 0 2px, transparent 2px 5px, var(--nori) 5px 6px, transparent 6px 10px);
+}
+
+.cta {
+  width: 100%; padding: 14px; border: 0; border-radius: 12px;
+  background: var(--nori); color: var(--cream);
+  font-family: 'Nunito', system-ui, sans-serif; font-weight: 800; font-size: 1rem; cursor: pointer;
+}
